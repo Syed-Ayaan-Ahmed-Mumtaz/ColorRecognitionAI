@@ -47,7 +47,6 @@ def train_kmeans(csv_path="colors.csv"):
     print(f"[KMeans] Training complete — {n_clusters} clusters formed.")
 
 #  PREDICTION
-
 def predict_kmeans(rgb_tuple):
     global kmeans_model, cluster_labels, cluster_centers
 

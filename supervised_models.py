@@ -74,8 +74,7 @@ def predict_svm(rgb_tuple):
     input_data      = np.array([rgb_tuple])
     predicted_color = svm_model.predict(input_data)[0]
 
-    # SVM does not output probability for single samples, so we calculate
-    # confidence using Euclidean distance from the predicted color's actual RGB.
+    # calculating confidence using Euclidean distance from the predicted color's actual RGB.
     actual_rgb = dataset_dict[predicted_color]
     distance   = np.linalg.norm(input_data[0] - actual_rgb)
     confidence = max(0.0, 100.0 - (distance / 4.41))
