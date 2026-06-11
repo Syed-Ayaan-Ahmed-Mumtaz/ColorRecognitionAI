@@ -61,10 +61,9 @@ def train_svm():
     for features, label in zip(X, y):
         dataset_dict[label] = features
 
-    # Linear kernel — fast and accurate for simple RGB data
+    # Linear kernel
     svm_model = SVC(kernel='linear')
     svm_model.fit(X, y)
-
 
 def predict_svm(rgb_tuple):
     """Returns prediction and confidence from SVM."""
@@ -88,9 +87,8 @@ def predict_svm(rgb_tuple):
     }
 
 
-# =============================================================
+
 #  Testing Block
-# =============================================================
 if __name__ == "__main__":
     print("[INFO] Testing AI models...\n")
 
